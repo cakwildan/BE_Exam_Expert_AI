@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Model Schema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #252526;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background-color: #3c3c3c;
+            padding: 12px 16px;
+            border-bottom: 1px solid #404040;
+            font-size: 14px;
+            font-weight: 500;
+            color: #cccccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header::before {
+            content: "🗂️";
+            font-size: 16px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .table tr {
+            border-bottom: 1px solid #404040;
+        }
+
+        .table tr:last-child {
+            border-bottom: none;
+        }
+
+        .table td {
+            padding: 8px 16px;
+            vertical-align: top;
+        }
+
+        .field-name {
+            color: #9cdcfe;
+            font-weight: 500;
+            width: 150px;
+            min-width: 150px;
+        }
+
+        .field-type {
+            color: #4ec9b0;
+            font-weight: 400;
+        }
+
+        .field-type.string {
+            color: #ce9178;
+        }
+
+        .field-type.boolean {
+            color: #569cd6;
+        }
+
+        .field-type.number {
+            color: #b5cea8;
+        }
+
+        .field-type.date {
+            color: #dcdcaa;
+        }
+
+        .field-type.objectid {
+            color: #4fc1ff;
+        }
+
+        .field-type.array {
+            color: #c586c0;
+        }
+
+        .nested-field {
+            padding-left: 20px;
+            color: #9cdcfe;
+            font-size: 12px;
+            border-left: 2px solid #404040;
+            margin-left: 10px;
+        }
+
+        .required {
+            color: #f44747;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .optional {
+            color: #808080;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            questions
+        </div>
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td class="field-name">_id</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">content</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">type</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">topic</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">difficulty</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">options</td>
+                    <td class="field-type array">array</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">text</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">isCorrect</td>
+                    <td class="field-type boolean">boolean</td>
+                </tr>
+                <tr>
+                    <td class="field-name">correctAnswer</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">explanation</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">createdBy</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">status</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">isApproved</td>
+                    <td class="field-type boolean">boolean</td>
+                </tr>
+                <tr>
+                    <td class="field-name">approvedBy</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">approvedAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">rejectedBy</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">rejectedAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">rejectionReason</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">aiGenerated</td>
+                    <td class="field-type boolean">boolean</td>
+                </tr>
+                <tr>
+                    <td class="field-name">tags</td>
+                    <td class="field-type array">array</td>
+                </tr>
+                <tr>
+                    <td class="field-name">createdAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">updatedAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+    <script>
+        // Sample data - replace with actual API calls
+        let questionsData = [
+            {
+                _id: "1",
+                content: "What is the capital of Indonesia?",
+                type: "multiple_choice",
+                topic: "Geography",
+                difficulty: "easy",
+                options: [
+                    { text: "Jakarta", isCorrect: true },
+                    { text: "Bandung", isCorrect: false },
+                    { text: "Surabaya", isCorrect: false },
+                    { text: "Medan", isCorrect: false }
+                ],
+                status: "approved",
+                createdBy: { name: "John Doe", email: "john@example.com" },
+                createdAt: "2024-01-15T10:30:00Z",
+                aiGenerated: false
+            },
+            {
+                _id: "2",
+                content: "The Earth is flat. True or False?",
+                type: "true_false",
+                topic: "Science",
+                difficulty: "easy",
+                correctAnswer: "False",
+                status: "approved",
+                createdBy: { name: "Jane Smith", email: "jane@example.com" },
+                createdAt: "2024-01-16T14:20:00Z",
+                aiGenerated: true
+            },
+            {
+                _id: "3",
+                content: "Explain the concept of photosynthesis in plants.",
+                type: "essay",
+                topic: "Biology",
+                difficulty: "medium",
+                correctAnswer: "Photosynthesis is the process by which plants convert light energy into chemical energy...",
+                status: "pending_review",
+                createdBy: { name: "Dr. Wilson", email: "wilson@example.com" },
+                createdAt: "2024-01-17T09:15:00Z",
+                aiGenerated: false
+            }
+        ];
+
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let filteredData = [...questionsData];
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function getBadgeClass(type, value) {
+            const classes = {
+                difficulty: {
+                    easy: 'badge-easy',
+                    medium: 'badge-medium',
+                    hard: 'badge-hard'
+                },
+                status: {
+                    pending_review: 'badge-pending',
+                    approved: 'badge-approved',
+                    rejected: 'badge-rejected'
+                },
+                type: {
+                    multiple_choice: 'badge-multiple',
+                    true_false: 'badge-trufalse',
+                    essay: 'badge-essay'
+                }
+            };
+            return classes[type][value] || '';
+        }
+
+        function renderOptions(question) {
+            if (question.type === 'multiple_choice') {
+                return `
+                    <ul class="options-list">
+                        ${question.options.map(option => `
+                            <li class="${option.isCorrect ? 'correct-answer' : ''}">
+                                ${option.isCorrect ? '✓' : '•'} ${option.text}
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+            } else if (question.type === 'true_false' || question.type === 'essay') {
+                return `<span class="correct-answer">${question.correctAnswer}</span>`;
+            }
+            return '-';
+        }
+
+        function renderQuestions() {
+            const tbody = document.getElementById('questionsTableBody');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = filteredData.slice(startIndex, endIndex);
+
+            tbody.innerHTML = pageData.map((question, index) => `
+                <tr>
+                    <td>${startIndex + index + 1}</td>
+                    <td>
+                        <div class="question-content" title="${question.content}">
+                            ${question.content}
+                        </div>
+                        ${question.explanation ? `<small style="color: #666; display: block; margin-top: 5px;">Explanation: ${question.explanation}</small>` : ''}
+                    </td>
+                    <td><span class="badge ${getBadgeClass('type', question.type)}">${question.type.replace('_', ' ')}</span></td>
+                    <td>${question.topic}</td>
+                    <td><span class="badge ${getBadgeClass('difficulty', question.difficulty)}">${question.difficulty}</span></td>
+                    <td>${renderOptions(question)}</td>
+                    <td><span class="badge ${getBadgeClass('status', question.status)}">${question.status.replace('_', ' ')}</span></td>
+                    <td>
+                        <div>${question.createdBy.name}</div>
+                        <small style="color: #666;">${question.createdBy.email}</small>
+                    </td>
+                    <td>${formatDate(question.createdAt)}</td>
+                    <td>
+                        ${question.aiGenerated ? 
+                            '<span class="ai-generated tooltip" data-tooltip="AI Generated">🤖</span>' : 
+                            '<span class="tooltip" data-tooltip="Human Created">👤</span>'
+                        }
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editQuestion('${question._id}')">Edit</button>
+                            ${question.status === 'pending_review' ? `
+                                <button class="btn btn-success btn-sm" onclick="approveQuestion('${question._id}')">Approve</button>
+                                <button class="btn btn-danger btn-sm" onclick="rejectQuestion('${question._id}')">Reject</button>
+                            ` : ''}
+                            <button class="btn btn-warning btn-sm" onclick="viewDetails('${question._id}')">Details</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            updatePagination();
+            updateStatistics();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            let paginationHTML = `
+                <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>Previous</button>
+            `;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                paginationHTML += `
+                    <button onclick="changePage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>
+                `;
+            }
+            
+            paginationHTML += `
+                <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next</button>
+            `;
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderQuestions();
+            }
+        }
+
+        function updateStatistics() {
+            document.getElementById('totalQuestions').textContent = questionsData.length;
+            document.getElementById('pendingQuestions').textContent = questionsData.filter(q => q.status === 'pending_review').length;
+            document.getElementById('approvedQuestions').textContent = questionsData.filter(q => q.status === 'approved').length;
+            document.getElementById('aiGeneratedQuestions').textContent = questionsData.filter(q => q.aiGenerated).length;
+        }
+
+        function applyFilters() {
+            const typeFilter = document.getElementById('typeFilter').value;
+            const difficultyFilter = document.getElementById('difficultyFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const topicFilter = document.getElementById('topicFilter').value.toLowerCase();
+            const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+
+            filteredData = questionsData.filter(question => {
+                return (!typeFilter || question.type === typeFilter) &&
+                       (!difficultyFilter || question.difficulty === difficultyFilter) &&
+                       (!statusFilter || question.status === statusFilter) &&
+                       (!topicFilter || question.topic.toLowerCase().includes(topicFilter)) &&
+                       (!searchFilter || question.content.toLowerCase().includes(searchFilter));
+            });
+
+            currentPage = 1;
+            renderQuestions();
+        }
+
+        // Action functions
+        function editQuestion(id) {
+            alert(`Edit question: ${id}`);
+            // Implement edit functionality
+        }
+
+        function approveQuestion(id) {
+            if (confirm('Are you sure you want to approve this question?')) {
+                // Update question status
+                const question = questionsData.find(q => q._id === id);
+                if (question) {
+                    question.status = 'approved';
+                    renderQuestions();
+                }
+            }
+        }
+
+        function rejectQuestion(id) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (reason) {
+                const question = questionsData.find(q => q._id === id);
+                if (question) {
+                    question.status = 'rejected';
+                    question.rejectionReason = reason;
+                    renderQuestions();
+                }
+            }
+        }
+
+        function viewDetails(id) {
+            const question = questionsData.find(q => q._id === id);
+            if (question) {
+                alert(`Question Details:\n\nContent: ${question.content}\nType: ${question.type}\nTopic: ${question.topic}\nDifficulty: ${question.difficulty}\nStatus: ${question.status}`);
+            }
+        }
+
+        // Initialize the table
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+        });
+    </script>
+</body>
+</html>

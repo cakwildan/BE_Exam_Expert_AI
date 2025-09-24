@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Model Schema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #252526;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background-color: #3c3c3c;
+            padding: 12px 16px;
+            border-bottom: 1px solid #404040;
+            font-size: 14px;
+            font-weight: 500;
+            color: #cccccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header::before {
+            content: "📝";
+            font-size: 16px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .table tr {
+            border-bottom: 1px solid #404040;
+        }
+
+        .table tr:last-child {
+            border-bottom: none;
+        }
+
+        .table td {
+            padding: 8px 16px;
+            vertical-align: top;
+        }
+
+        .field-name {
+            color: #9cdcfe;
+            font-weight: 500;
+            width: 150px;
+            min-width: 150px;
+        }
+
+        .field-type {
+            color: #4ec9b0;
+            font-weight: 400;
+        }
+
+        .field-type.string {
+            color: #ce9178;
+        }
+
+        .field-type.boolean {
+            color: #569cd6;
+        }
+
+        .field-type.number {
+            color: #b5cea8;
+        }
+
+        .field-type.date {
+            color: #dcdcaa;
+        }
+
+        .field-type.objectid {
+            color: #4fc1ff;
+        }
+
+        .field-type.array {
+            color: #c586c0;
+        }
+
+        .nested-field {
+            padding-left: 20px;
+            color: #9cdcfe;
+            font-size: 12px;
+            border-left: 2px solid #404040;
+            margin-left: 10px;
+        }
+
+        .deeply-nested {
+            padding-left: 40px;
+            color: #9cdcfe;
+            font-size: 12px;
+            border-left: 2px solid #404040;
+            margin-left: 30px;
+        }
+
+        .required {
+            color: #f44747;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .optional {
+            color: #808080;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            quiz
+        </div>
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td class="field-name">_id</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">title</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">description</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">topic</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">questions</td>
+                    <td class="field-type array">array</td>
+                </tr>
+                <tr>
+                    <td class="field-name">createdBy</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="field-name">accessCode</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="field-name">duration</td>
+                    <td class="field-type number">number</td>
+                </tr>
+                <tr>
+                    <td class="field-name">isActive</td>
+                    <td class="field-type boolean">boolean</td>
+                </tr>
+                <tr>
+                    <td class="field-name">startDate</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">endDate</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">participants</td>
+                    <td class="field-type array">array</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">student</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">answers</td>
+                    <td class="field-type array">array</td>
+                </tr>
+                <tr>
+                    <td class="deeply-nested">questionId</td>
+                    <td class="field-type objectid">ObjectId</td>
+                </tr>
+                <tr>
+                    <td class="deeply-nested">selectedAnswer</td>
+                    <td class="field-type string">string</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">score</td>
+                    <td class="field-type number">number</td>
+                </tr>
+                <tr>
+                    <td class="nested-field">completedAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">createdAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+                <tr>
+                    <td class="field-name">updatedAt</td>
+                    <td class="field-type date">datetime</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
